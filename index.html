@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="ShopNaija - Smart Nigerian Ecommerce Marketplace">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>Zomax - Smart Mini Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.5;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        /* Sticky Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(135deg, #1e3a8a 0%, #059669 100%);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 3rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.2s ease;
+            opacity: 0.9;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            opacity: 1;
+            transform: translateY(-1px);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        /* Hero Search Bar */
+        .hero-search-container {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+            flex-wrap: wrap;
+        }
+
+        .hero-search-bar {
+            flex: 1;
+            min-width: 200px;
+            max-width: 280px;
+            padding: 0.75rem 1.25rem;
+            border: 2px solid #1e3a8a;
+            border-radius: 25px;
+            font-size: 1rem;
+            background: white;
+            color: #1f2937;
+            transition: all 0.3s ease;
+        }
+
+        .hero-search-bar:focus {
+            outline: none;
+            border-color: #059669;
+            box-shadow: 0 0 15px rgba(5, 150, 105, 0.3);
+        }
+
+        .hero-search-bar::placeholder {
+            color: #9ca3af;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 999;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.5);
+            animation: none;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .btn {
+            padding: 0.65rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Icon styles */
+        .icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 0.5rem;
+        }
+
+        /* Main content */
+        main {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+            border-radius: 15px;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1rem;
+            color: #1e3a8a;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #4b5563;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Trending Section */
+        .trending-section {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trending-badge {
+            display: inline-block;
+            background: #dc2626;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: 1rem;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #f3e8ff 0%, #e0e7ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #059669;
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #059669;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-rating {
+            color: #fbbf24;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #1e3a8a 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .product-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .product-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Product Detail Modal */
+        #productDetailModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        #productDetailModal.show {
+            display: flex;
+        }
+
+        .product-detail-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            animation: slideUp 0.3s ease;
+        }
+
+        .product-detail-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+            border-radius: 12px;
+            min-height: 500px;
+            font-size: 12rem;
+            position: relative;
+            transition: transform 0.3s ease;
+            flex: 1;
+        }
+
+        .carousel-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+
+        .carousel-nav {
+            background: linear-gradient(135deg, #1e3a8a 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .carousel-nav:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .carousel-nav:active {
+            transform: scale(0.95);
+        }
+
+        .carousel-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .carousel-indicators {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .carousel-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d1d5db;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-indicator.active {
+            background: #059669;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .carousel-indicator:hover {
+            background: #1e3a8a;
+        }
+
+        .product-detail-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #dc2626;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .product-detail-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-detail-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        .product-detail-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #059669;
+            margin-bottom: 1rem;
+        }
+
+        .product-detail-rating {
+            color: #fbbf24;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-detail-description {
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .product-detail-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .product-detail-features li {
+            padding: 0.5rem 0;
+            color: #374151;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .product-detail-features li:before {
+            content: "✓ ";
+            color: #059669;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .product-detail-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-detail-actions button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .product-detail-add-cart {
+            background: linear-gradient(135deg, #1e3a8a 0%, #059669 100%);
+            color: white;
+        }
+
+        .product-detail-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .product-detail-close {
+            background: #f3f4f6;
+            color: #1f2937;
+            border: 2px solid #e5e7eb;
+        }
+
+        .product-detail-close:hover {
+            background: #e5e7eb;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #6b7280;
+            transition: color 0.2s ease;
+        }
+
+        .close-btn:hover {
+            color: #1f2937;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Product Detail */
+        @media (max-width: 768px) {
+            .product-detail-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 1.5rem;
+            }
+
+            .product-detail-image {
+                min-height: 300px;
+                font-size: 5rem;
+            }
+
+            .product-detail-name {
+                font-size: 1.5rem;
+            }
+
+            .product-detail-price {
+                font-size: 1.8rem;
+            }
+        }
+
+        .categories {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .category-tag {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #4b5563;
+            font-size: 0.85rem;
+        }
+
+        .category-tag:hover,
+        .category-tag.active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #059669 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-desc {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive for Tablet (iPad) */
+        @media (max-width: 1024px) {
+            .header-content {
+                gap: 1rem;
+            }
+
+            .nav {
+                gap: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        /* Responsive for Mobile (768px and below) */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0.75rem 1rem;
+            }
+
+            .header-content {
+                gap: 1rem;
+                justify-content: flex-start;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .nav {
+                display: none;
+                width: 100%;
+            }
+
+            .header-actions {
+                margin-left: auto;
+            }
+
+            .hero {
+                padding: 3rem 1.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-search-container {
+                margin-top: 1rem;
+                max-width: 90%;
+                gap: 0.5rem;
+            }
+
+            .hero-search-bar {
+                min-width: 150px;
+                max-width: 200px;
+                padding: 0.6rem 1rem;
+                font-size: 0.95rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 1rem;
+            }
+
+            .btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.95rem;
+            }
+
+            main {
+                padding: 2rem 1rem;
+            }
+
+            .whatsapp-float {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 55px;
+                height: 55px;
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .trending-badge {
+                display: none;
+            }
+
+            .category-tag {
+                padding: 0.4rem 0.75rem;
+                font-size: 0.75rem;
+            }
+
+            .categories {
+                gap: 0.5rem;
+                padding: 0.5rem 0;
+            }
+        }
+
+        /* Responsive for Small Mobile (iPhone SE, etc.) */
+        @media (max-width: 480px) {
+            .header {
+                padding: 0.5rem 0.75rem;
+            }
+
+            .header-content {
+                gap: 0.75rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .header-actions {
+                margin-left: auto;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.4rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-search-container {
+                flex-direction: row;
+                gap: 0.5rem;
+                margin-top: 1rem;
+                max-width: 100%;
+            }
+
+            .hero-search-bar {
+                min-width: 140px;
+                max-width: 180px;
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            .product-card {
+                border-radius: 8px;
+            }
+
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            main {
+                padding: 1.5rem 0.75rem;
+            }
+
+            .feature {
+                padding: 1.5rem 1rem;
+            }
+
+            .whatsapp-float {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+            }
+        }
+
+        /* iPhone X and higher (notch devices) */
+        @supports (padding: max(0px)) {
+            .whatsapp-float {
+                bottom: max(1.5rem, env(safe-area-inset-bottom));
+                right: max(1.5rem, env(safe-area-inset-right));
+            }
+
+            .header {
+                padding-top: max(0.75rem, env(safe-area-inset-top));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Zomax Store</div>
+
+            <nav class="nav">
+                <a href="#home">Home</a>
+                <a href="#trending">Trending</a>
+                <a href="#categories">Categories</a>
+                <a href="#deals">Deals</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="btn btn-primary" id="cartBtn">🛒 Cart</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <h1>Welcome to Zomax Store</h1>
+            <p>Your #1 Smart Marketplace for Premium Products</p>
+            <button class="btn btn-primary"
+                onclick="document.getElementById('trending').scrollIntoView({ behavior: 'smooth' });"
+                style="background: linear-gradient(135deg, #1e3a8a 0%, #059669 100%); color: white; margin-top: 1rem;">Shop
+                Now</button>
+            <div class="hero-search-container">
+                <input type="text" class="hero-search-bar" placeholder="🔍 Search products...">
+                <button class="btn btn-primary"
+                    style="background: linear-gradient(135deg, #1e3a8a 0%, #059669 100%); color: white; white-space: nowrap;">Search</button>
+            </div>
+        </section>
+
+        <!-- Floating WhatsApp Button -->
+        <a href="https://wa.me/2349131557676" target="_blank" rel="noopener noreferrer" class="whatsapp-float"
+            title="Chat with us on WhatsApp" aria-label="WhatsApp chat">💬</a>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Fast Delivery</div>
+                <div class="feature-desc">Two - three day delivery in Anambra & major State / cities</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">Secure Payment</div>
+                <div class="feature-desc">100% safe transactions with Direct WhatsApp chats payment</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏷️</div>
+                <div class="feature-title">Best Prices</div>
+                <div class="feature-desc">Unbeatable deals and exclusive discounts</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🤝</div>
+                <div class="feature-title">Trusted Sellers</div>
+                <div class="feature-desc">Verified merchants</div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="categories">
+            <h2 class="section-title"> Shop by Category</h2>
+            <div class="categories">
+                <div class="category-tag active">All Products</div>
+                <div class="category-tag">Fashion</div>
+                <div class="category-tag">Electronics</div>
+                <div class="category-tag">Home & Garden</div>
+                <div class="category-tag">Beauty</div>
+                <div class="category-tag">Food & Groceries</div>
+                <div class="category-tag">Sports</div>
+            </div>
+        </section>
+
+        <!-- Trending Products -->
+        <section class="trending-section" id="trending">
+            <h2 class="section-title"> Trending Now</h2>
+            <div class="products-grid">
+                <!-- Products will be rendered here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Best Sellers -->
+        <section class="trending-section" style="margin-top: 6rem;">
+            <h2 class="section-title">⭐ Best Sales</h2>
+            <div class="products-grid">
+                <!-- Products will be rendered here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section
+            style="background: linear-gradient(135deg, #1e3a8a 0%, #059669 100%); color: white; padding: 3rem 2rem; border-radius: 12px; text-align: center; margin-top: 6rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Subscribe to Our Newsletter</h2>
+            <p style="margin-bottom: 1.5rem; opacity: 0.9;">Get exclusive deals, new arrivals, and special offers
+                delivered to your inbox</p>
+            <h1 style="font-weight: 700; color: #dc2626;">Coming Soon 📦!!</h1>
+        </section>
+
+        <!-- Footer Info -->
+        <section
+            style="text-align: center; padding: 3rem 0; color: #6b7280; border-top: 1px solid #e5e7eb; margin-top: 4rem;">
+            <h3 style="color: #1f2937; margin-bottom: 1rem;">Why Shop with Zomax</h3>
+            <p>🇳🇬 Supporting Nigerian businesses | 📦 Fast & Reliable Delivery | 💳 Flexible Whatsapp Payment Options
+                | 🏆
+                Quality Guaranteed | Scam Excluded</p>
+            <p style="margin-top: 2rem; opacity: 0.7;">© 2026 Zomax. All rights reserved. | Made with Love for Nigeria
+            </p>
+        </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="productDetailModal">
+        <div class="product-detail-content">
+            <button class="close-btn" onclick="closeProductModal()">×</button>
+
+            <!-- Carousel Container -->
+            <div class="carousel-container">
+                <button class="carousel-nav carousel-prev" onclick="prevProductImage()" title="Previous">‹</button>
+                <div class="product-detail-image">
+                    <div id="detailImage"
+                        style="font-size: 8rem; width: 100%; height: 300px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; background: #f3f4f6;">
+                        📦</div>
+                    <span class="product-detail-badge" id="detailBadge">-30%</span>
+                </div>
+                <button class="carousel-nav carousel-next" onclick="nextProductImage()" title="Next">›</button>
+            </div>
+
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+
+            <div class="product-detail-info">
+                <div>
+                    <h1 class="product-detail-name" id="detailName">Product Name</h1>
+                    <div class="product-detail-price" id="detailPrice">₦0.00</div>
+                    <div class="product-detail-rating" id="detailRating">⭐⭐⭐⭐⭐ (0)</div>
+
+                    <p class="product-detail-description" id="detailDesc">
+                        Premium quality product with excellent features and reliable performance.
+                    </p>
+
+                    <ul class="product-detail-features" id="detailFeatures">
+                        <li>High quality materials</li>
+                        <li>Authentic & verified</li>
+                        <li>Fast & reliable delivery</li>
+
+                    </ul>
+                </div>
+
+                <div class="product-detail-actions">
+                    <button class="product-detail-add-cart" id="detailAddCart" onclick="addFromDetail()">Add to
+                        Cart</button>
+                    <button class="product-detail-close" onclick="closeProductModal()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="web.js"></script>
+</body>
+
+
+</html>
